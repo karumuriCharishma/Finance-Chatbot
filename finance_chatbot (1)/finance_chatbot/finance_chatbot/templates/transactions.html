@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Transactions (Local Demo)</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="{{ url_for('static', filename='scripts.js') }}"></script>
+</head>
+<body>
+{% include 'navbar.html' %}
+<div class="content">
+  <h2>Make a Transaction</h2>
+  <form onsubmit="return makeTxn();">
+    <input id="txn-amount" type="number" min="0.01" step="0.01" placeholder="Amount" required>
+    <input id="txn-desc" placeholder="Description" required>
+    <button type="submit">Submit</button>
+  </form>
+  <div id="txn-status" class="muted"></div>
+
+  <h3>Transaction History</h3>
+  <table>
+    <tr><th>ID</th><th>Amount</th><th>Description</th><th>Status</th><th>Timestamp</th></tr>
+    <tbody id="txn-body">
+      {% for t in transactions %}
+      <tr>
+        <td>{{ t.id }}</td>
+        <td>{{ t.amount }}</td>
+        <td>{{ t.description }}</td>
+        <td>{{ t.status }}</td>
+        <td>{{ t.timestamp }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+</body>
+</html>
+

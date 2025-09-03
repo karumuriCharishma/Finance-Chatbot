@@ -1,0 +1,41 @@
+{
+  "alice": {
+    "balance": 8500,
+    "transactions": [
+      {
+        "date": "2025-08-25",
+        "desc": "Coffee Shop",
+        "amount": -180,
+        "category": "Food & Drink"
+      },
+      {
+        "date": "2025-08-24",
+        "desc": "Grocery Mart",
+        "amount": -900,
+        "category": "Groceries"
+      },
+      {
+        "date": "2025-08-23",
+        "desc": "Utility Bill",
+        "amount": -1200,
+        "category": "Utilities"
+      },
+      {
+        "date": "2025-08-21",
+        "desc": "Salary",
+        "amount": 3500,
+        "category": "Income"
+      },
+      {
+        "date": "2025-08-20",
+        "desc": "Book Store",
+        "amount": -320,
+        "category": "Personal"
+      }
+    ]
+  },
+  "pramodh": {
+    "balance": 500000.0,
+    "transactions": []
+  }
+}

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Tax Calculator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="{{ url_for('static', filename='scripts.js') }}"></script>
+    <style>
+      .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    </style>
+</head>
+<body>
+{% include 'navbar.html' %}
+<div class="content">
+  <h2>Tax Calculator</h2>
+  <h3>Individual</h3>
+  <div class="grid-3">
+    <input id="ind-name" placeholder="Name">
+    <input id="ind-age" type="number" min="0" placeholder="Age">
+    <select id="ind-res">
+      <option value="Resident">Resident</option>
+      <option value="Non-Resident">Non-Resident</option>
+    </select>
+    <input id="ind-salary" type="number" min="0" step="0.01" placeholder="Salary">
+    <input id="ind-biz" type="number" min="0" step="0.01" placeholder="Business Income">
+    <input id="ind-cg" type="number" min="0" step="0.01" placeholder="Capital Gains">
+    <input id="ind-rent" type="number" min="0" step="0.01" placeholder="Rental Income">
+    <input id="ind-interest" type="number" min="0" step="0.01" placeholder="Interest Income">
+    <input id="ind-other" type="number" min="0" step="0.01" placeholder="Other Income">
+    <input id="ind-invest" type="number" min="0" step="0.01" placeholder="Investments (80C etc)">
+    <input id="ind-loanint" type="number" min="0" step="0.01" placeholder="Loan Interest">
+    <input id="ind-med" type="number" min="0" step="0.01" placeholder="Medical Insurance">
+    <input id="ind-donate" type="number" min="0" step="0.01" placeholder="Donations">
+    <input id="ind-std" type="number" min="0" step="0.01" placeholder="Standard Deduction">
+    <input id="ind-tds" type="number" min="0" step="0.01" placeholder="TDS Paid">
+    <input id="ind-adv" type="number" min="0" step="0.01" placeholder="Advance Tax Paid">
+  </div>
+  <button onclick="return calcTaxIndividual();">Calculate Individual Tax</button>
+  <div id="ind-result" class="muted"></div>
+  <div id="ind-suggest" class="muted"></div>
+  <hr>
+  <h3>Organization</h3>
+  <div class="grid-3">
+    <input id="org-name" placeholder="Name">
+    <input id="org-type" placeholder="Type (LLP/PrivateLtd/etc)">
+    <input id="org-country" placeholder="Country">
+    <input id="org-rev" type="number" min="0" step="0.01" placeholder="Revenue">
+    <input id="org-oinc" type="number" min="0" step="0.01" placeholder="Other Income">
+    <input id="org-opex" type="number" min="0" step="0.01" placeholder="Operating Expenses">
+    <input id="org-cogs" type="number" min="0" step="0.01" placeholder="COGS">
+    <input id="org-depr" type="number" min="0" step="0.01" placeholder="Depreciation">
+    <input id="org-int" type="number" min="0" step="0.01" placeholder="Interest">
+    <input id="org-rnd" type="number" min="0" step="0.01" placeholder="R&D">
+    <input id="org-incent" type="number" min="0" step="0.01" placeholder="Industry Incentives">
+    <input id="org-holiday" type="number" min="0" step="0.01" placeholder="Tax Holidays">
+    <input id="org-tds" type="number" min="0" step="0.01" placeholder="TDS Paid">
+    <input id="org-adv" type="number" min="0" step="0.01" placeholder="Advance Tax Paid">
+    <input id="org-ftc" type="number" min="0" step="0.01" placeholder="Foreign Tax Credit">
+  </div>
+  <button onclick="return calcTaxOrganization();">Calculate Organization Tax</button>
+  <div id="org-result" class="muted"></div>
+  <div id="org-suggest" class="muted"></div>
+  <hr>
+  </div>
+</body>
+</html>
+

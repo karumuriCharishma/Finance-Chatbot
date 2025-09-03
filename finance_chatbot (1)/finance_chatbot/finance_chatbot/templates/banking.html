@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Banking Demo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+{% include 'navbar.html' %}
+<div class="content">
+    <h2>Account Summary</h2>
+    <p><b>Balance:</b> ₹{{ account.balance }}</p>
+    <h3>Last 5 Transactions</h3>
+    <table>
+        <tr><th>Date</th><th>Description</th><th>Amount</th><th>Category</th></tr>
+        {% for txn in transactions %}
+        <tr>
+            <td>{{ txn.date }}</td>
+            <td>{{ txn.desc }}</td>
+            <td>{{ txn.amount }}</td>
+            <td>{{ txn.category }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <h3>Spending Breakdown</h3>
+    {% if pie_chart %}
+      <img src="/{{ pie_chart }}" style="max-width:300px;">
+    {% else %}
+      <p>No expense chart available.</p>
+    {% endif %}
+    <h3>Transfer Funds</h3>
+    <form onsubmit="return doTransfer();">
+        <input id="tf-to" placeholder="Recipient Username" required>
+        <input id="tf-amount" type="number" min="1" step="0.01" placeholder="Amount" required>
+        <button type="submit">Transfer</button>
+    </form>
+    <div id="tf-result" class="muted"></div>
+    <h3>Personalized Recommendations</h3>
+    <ul>
+      {% for rec in recommendations %}
+      <li>{{ rec }}</li>
+      {% endfor %}
+    </ul>
+</div>
+</body>
+</html>

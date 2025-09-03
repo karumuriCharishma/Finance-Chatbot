@@ -1,0 +1,36 @@
+{
+  "Mounica": [
+    {
+      "from": "USD",
+      "to": "INR",
+      "amount": 5000.0,
+      "converted": 415000.0,
+      "rate": 83.0,
+      "timestamp": "2025-09-02T13:40:57.114548Z"
+    },
+    {
+      "from": "USD",
+      "to": "INR",
+      "amount": 10000.0,
+      "converted": 830000.0,
+      "rate": 83.0,
+      "timestamp": "2025-09-03T04:45:29.481891Z"
+    },
+    {
+      "from": "USD",
+      "to": "EUR",
+      "amount": 435634.0,
+      "converted": 400783.28,
+      "rate": 0.92,
+      "timestamp": "2025-09-03T04:45:45.103063Z"
+    },
+    {
+      "from": "EUR",
+      "to": "INR",
+      "amount": 6777.0,
+      "converted": 611403.2608695652,
+      "rate": 90.21739130434783,
+      "timestamp": "2025-09-03T04:47:59.526943Z"
+    }
+  ]
+}

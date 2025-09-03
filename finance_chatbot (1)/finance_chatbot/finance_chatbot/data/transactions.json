@@ -1,0 +1,23 @@
+[
+  {
+    "id": "demo-1",
+    "amount": 199.99,
+    "description": "Grocery Demo",
+    "status": "Success",
+    "timestamp": "2025-08-24T10:00:00Z"
+  },
+  {
+    "id": "demo-2",
+    "amount": 49.5,
+    "description": "Fuel Demo",
+    "status": "Success",
+    "timestamp": "2025-08-25T15:30:00Z"
+  },
+  {
+    "id": "20ccf889-930d-4e99-88ae-3e60b5faa791",
+    "amount": 5000.0,
+    "description": "food",
+    "status": "Success",
+    "timestamp": "2025-09-02T13:33:10Z"
+  }
+]

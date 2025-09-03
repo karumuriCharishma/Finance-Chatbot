@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Finance Chatbot - Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="{{ url_for('static', filename='scripts.js') }}"></script>
+</head>
+<body>
+{% include 'navbar.html' %}
+<div class="content">
+    <h2>Finance Chatbot</h2>
+    <div class="chat-controls">
+        <label><input type="checkbox" id="eli5"> ELI5</label>
+    </div>
+    <div id="chat-window"></div>
+    <form id="chat-form" onsubmit="return sendChat();">
+        <input type="text" id="chat-input" placeholder="Type your finance question..." required autofocus autocomplete="off">
+        <button type="submit">Send</button>
+    </form>
+    <hr>
+    <h3>AI Tools</h3>
+    <div class="ai-tools">
+        <div class="tool">
+            <h4>Personalized Guidance</h4>
+            <textarea id="guidance-query" placeholder="Ask for savings/tax/investment advice..."></textarea>
+            <div class="grid-2">
+                <input id="g-age" type="number" min="0" placeholder="Age">
+                <input id="g-income" type="number" min="0" step="0.01" placeholder="Monthly Income">
+                <input id="g-savings" type="number" min="0" step="0.01" placeholder="Current Savings">
+                <input id="g-debts" type="number" min="0" step="0.01" placeholder="Total Debts">
+                <input id="g-goals" placeholder="Financial Goals (comma-separated)">
+                <select id="g-risk">
+                    <option value="low">Risk Tolerance: Low</option>
+                    <option value="medium" selected>Risk Tolerance: Medium</option>
+                    <option value="high">Risk Tolerance: High</option>
+                </select>
+                <select id="g-employment">
+                    <option value="full-time" selected>Employment: Full-time</option>
+                    <option value="part-time">Employment: Part-time</option>
+                    <option value="self-employed">Employment: Self-employed</option>
+                    <option value="student">Employment: Student</option>
+                    <option value="retired">Employment: Retired</option>
+                    <option value="unemployed">Employment: Unemployed</option>
+                </select>
+            </div>
+            <button onclick="return aiGuidance();">Get Guidance</button>
+            <div id="guidance-result" class="muted"></div>
+        </div>
+        <div class="tool">
+            <h4>Budget Summary</h4>
+            <div class="grid-2">
+                <input id="budget-target" type="number" min="0" step="0.01" placeholder="Target Monthly Savings (₹ optional)">
+                <input id="budget-focus" placeholder="Focus Categories (comma-separated)">
+                <input id="budget-period" type="number" min="1" step="1" placeholder="Period (months, default 1)">
+            </div>
+            <button onclick="return aiBudgetSummary();">Generate Summary</button>
+            <div id="budget-result" class="muted"></div>
+        </div>
+        <div class="tool">
+            <h4>Spending Insights</h4>
+            <div class="grid-2">
+                <input id="si-age" type="number" min="0" placeholder="Age (optional)">
+                <input id="si-income" type="number" min="0" step="0.01" placeholder="Monthly Income (optional)">
+                <input id="si-budget" type="number" min="0" step="0.01" placeholder="Target Monthly Budget (optional)">
+                <input id="si-priorities" placeholder="Priorities (e.g., save for house)">
+            </div>
+            <button onclick="return aiSpendingInsights();">Get Insights</button>
+            <div id="insights-result" class="muted"></div>
+        </div>
+        <div class="tool">
+            <h4>Demographic-Aware Response</h4>
+            <div class="grid-2">
+                <input id="demo-age-range" placeholder="Age Range (e.g., 18-25)">
+                <input id="demo-region" placeholder="Region/Country (optional)">
+                <select id="demo-literacy">
+                    <option value="beginner">Financial Literacy: Beginner</option>
+                    <option value="intermediate" selected>Financial Literacy: Intermediate</option>
+                    <option value="advanced">Financial Literacy: Advanced</option>
+                </select>
+            </div>
+            <input id="demo-message" placeholder="Message to adapt">
+            <button onclick="return aiDemographicRespond();">Adapt Response</button>
+            <div id="demo-result" class="muted"></div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

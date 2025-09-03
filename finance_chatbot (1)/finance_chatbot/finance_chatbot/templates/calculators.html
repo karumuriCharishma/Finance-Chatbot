@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Financial Calculators</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="{{ url_for('static', filename='scripts.js') }}"></script>
+</head>
+<body>
+{% include 'navbar.html' %}
+<div class="content">
+    <h2>Financial Calculators</h2>
+    <div class="calculator-section">
+        <h3>EMI Calculator</h3>
+        <form onsubmit="return calcEmi();">
+            <input id="emi-principal" type="number" placeholder="Principal" required>
+            <input id="emi-rate" type="number" placeholder="Annual Rate (%)" required>
+            <input id="emi-tenure" type="number" placeholder="Tenure (years)" required>
+            <button>Calculate</button>
+        </form>
+        <div id="emi-result"></div>
+        <div id="emi-explanation" class="muted"></div>
+        <img id="emi-chart" style="display:none;max-width:400px;">
+    </div>
+    <div class="calculator-section">
+        <h3>SIP Calculator</h3>
+        <form onsubmit="return calcSip();">
+            <input id="sip-monthly" type="number" placeholder="Monthly Investment" required>
+            <input id="sip-rate" type="number" placeholder="Annual Rate (%)" required>
+            <input id="sip-years" type="number" placeholder="No. of Years" required>
+            <button>Calculate</button>
+        </form>
+        <div id="sip-result"></div>
+        <div id="sip-explanation" class="muted"></div>
+        <img id="sip-chart" style="display:none;max-width:400px;">
+    </div>
+    <div class="calculator-section">
+        <h3>Retirement Planner</h3>
+        <form onsubmit="return calcRetire();">
+            <input id="retire-monthly" type="number" placeholder="Monthly Savings" required>
+            <input id="retire-rate" type="number" placeholder="Annual Rate (%)" required>
+            <input id="retire-years" type="number" placeholder="No. of Years" required>
+            <button>Calculate</button>
+        </form>
+        <div id="retire-result"></div>
+        <div id="retire-explanation" class="muted"></div>
+        <img id="retire-chart" style="display:none;max-width:400px;">
+    </div>
+</div>
+</body>
+</html>

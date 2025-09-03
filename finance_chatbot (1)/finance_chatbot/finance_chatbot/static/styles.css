@@ -1,0 +1,80 @@
+body {
+    background: #f8f9fa;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+.navbar {
+    background: #10292e;
+    display: flex;
+    padding: 1em;
+    gap: 20px;
+}
+.navbar a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1em;
+}
+.content {
+    max-width: 800px;
+    margin: 30px auto;
+    background: #fff;
+    padding: 2em;
+    border-radius: 10px;
+    min-height: 400px;
+    box-shadow: 0 0 12px rgba(0,0,0,0.08);
+}
+.auth-container {
+    max-width: 400px;
+    margin: 80px auto;
+    padding: 2em;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 12px rgba(0,0,0,0.10);
+}
+input, button {
+    margin: 0.4em 0 1em 0;
+    padding: 0.6em;
+    width: 100%;
+    font-size: 1em;
+    border-radius: 5px;
+    border: 1px solid #ccd;
+}
+button {
+    background: #10292e;
+    color: #fff;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+}
+button:hover {
+    background: #175561;
+}
+.flash {
+    margin: 0.5em 0;
+    padding: 0.4em;
+    border-radius: 5px;
+}
+.flash.success { color: #317e40; }
+.flash.danger { color: #b13535; }
+.flash.info { color: #28568f; }
+#chat-window {
+    height: 350px;
+    overflow-y: auto;
+    background: #eefbff;
+    margin: 1em 0;
+    padding: 1em;
+    border-radius: 8px;
+}
+.calculator-section {
+    border: 1px dashed #ccd;
+    background: #f7fafc;
+    margin: 1.5em 0;
+    padding: 1em;
+    border-radius: 7px;
+}
+@media (max-width: 600px) {
+    .content, .auth-container { width: 98%; padding: 1em; }
+    .navbar {flex-direction: column; gap:10px;}
+}
